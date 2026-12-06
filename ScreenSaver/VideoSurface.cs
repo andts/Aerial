@@ -496,16 +496,25 @@ namespace Aerial
         }
 
         /// <summary>
-        /// Builds the Uri handed to a MediaElement. https sources are downgraded to http because
-        /// .NET Framework WPF cannot stream https at all: MediaPlayerState.OpenMedia dereferences
-        /// the ClickOnce site of origin for https URIs and throws NullReferenceException outside a
-        /// ClickOnce deployment, and even with that bypassed the native WMP-based pipeline hangs
-        /// on https. The caller keeps the original url for bookkeeping; cache downloads go through
-        /// WebClient and stay on https.
+        /// Builds the Uri handed to a MediaElement. .NET Framework WPF cannot stream https at all:
+        /// MediaPlayerState.OpenMedia dereferences the ClickOnce site of origin for https URIs and
+        /// throws NullReferenceException outside a ClickOnce deployment, and even with that
+        /// bypassed the native WMP-based pipeline hangs on https. So https sources go through the
+        /// loopback <see cref="MediaProxy"/>, which fetches them over https itself. If the proxy
+        /// could not start they are downgraded to plain http as before, which only works for
+        /// servers that still serve http. The caller keeps the original url for bookkeeping;
+        /// cache downloads go through WebClient and stay on https.
         /// </summary>
         private static bool TryCreateMediaUri(string url, out Uri uri)
         {
             if (!Uri.TryCreate(url, UriKind.Absolute, out uri)) return false;
+
+            var proxied = MediaProxy.Wrap(uri);
+            if (proxied != null)
+            {
+                uri = proxied;
+                return true;
+            }
 
             if (uri.Scheme == Uri.UriSchemeHttps)
             {
