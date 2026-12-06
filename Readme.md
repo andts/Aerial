@@ -171,8 +171,11 @@ there are no signed releases, building from source lets you verify exactly what 
 
 ## Known limitations
 
-- **Videos stream over plain HTTP.** WPF on .NET Framework cannot stream `https` media at all,
-  so the player downgrades Apple's `https` links. Cache downloads still use HTTPS.
+- **Videos stream through a local proxy.** WPF on .NET Framework cannot stream `https` media,
+  and Apple no longer serves plain HTTP, so the player reads each video from a small server on
+  `127.0.0.1` that fetches it from Apple over HTTPS. Apple's servers use a certificate from
+  Apple's own root CA, which Windows does not trust; Aerial trusts that one root for Apple hosts
+  only, without changing the Windows certificate store.
 - **Two items from `PORTING-PLAN.md` are not implemented:**
   - Step 2: some registry values have no fallback when an old install lacks them.
   - Step 3: "Download all" starts every download at once instead of queueing them. Moving the
