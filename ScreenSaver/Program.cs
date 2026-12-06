@@ -36,6 +36,11 @@ namespace Aerial
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
                 Log.Write("UNHANDLED: " + Log.Describe(e.ExceptionObject as Exception));
 
+            // Before anything touches the network: catalog and cache downloads need Apple's
+            // certificate accepted, and streaming needs the loopback proxy (see MediaProxy).
+            AppleTrust.Install();
+            MediaProxy.Start();
+
             Caching.Setup();
             RegSettings.MigrateIfNeeded();
 

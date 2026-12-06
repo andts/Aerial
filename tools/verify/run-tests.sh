@@ -28,8 +28,11 @@ mcs -sdk:4.8 -out:"$OUT/PlaybackTests.exe" \
     "$SRC/NativeMethods.cs" \
     "$SRC/PlaybackController.cs" \
     "$SRC/Overlay.cs" \
+    "$SRC/AppleTrust.cs" \
+    "$SRC/MediaProxy.cs" \
     "$ROOT/tools/verify/PlaybackTests.cs" \
-    "$ROOT/tools/verify/OverlayTests.cs"
+    "$ROOT/tools/verify/OverlayTests.cs" \
+    "$ROOT/tools/verify/MediaProxyTests.cs"
 
 echo "Running..."
 exec mono "$OUT/PlaybackTests.exe"

@@ -376,6 +376,7 @@ class PlaybackTests
         });
 
         failures += OverlayTests.Run();
+        failures += MediaProxyTests.Run();
 
         Console.WriteLine();
         Console.WriteLine(failures == 0 ? "ALL OK" : failures + " FAILURE(S)");

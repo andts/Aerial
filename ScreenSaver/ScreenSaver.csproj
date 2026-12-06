@@ -107,7 +107,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AerialEntities.cs" />
+    <Compile Include="AppleTrust.cs" />
     <Compile Include="Caching.cs" />
+    <Compile Include="MediaProxy.cs" />
     <Compile Include="Controls\EntitiesTreeView.cs">
       <SubType>Component</SubType>
     </Compile>
