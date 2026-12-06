@@ -47,6 +47,11 @@ namespace Aerial
 
         private string currentUrl;
         private string pendingUrl;      // loaded into `idle`, waiting to fade in
+        // The videos behind currentUrl/pendingUrl. Tracked here rather than read from the
+        // controller, whose Current has already moved on to the preloaded clip during a crossfade.
+        private Asset currentAsset;
+        private Asset pendingAsset;
+        private OverlayLayer overlay;
         private bool pendingReady;      // `idle` has opened and is paused at position 0
         private bool fading;
         private bool stopped;
@@ -229,6 +234,36 @@ namespace Aerial
             return button;
         }
 
+        /// <summary>
+        /// Adds the text/clock overlay. <paramref name="area"/> insets it from the surface's edges,
+        /// which keeps it on the primary monitor when one video spans several.
+        /// </summary>
+        internal void ShowOverlay(OverlaySettings settings, int screenNumber, Thickness area)
+        {
+            if (settings == null || !settings.Enabled || overlay != null) return;
+
+            var layer = new OverlayLayer(settings, screenNumber, DisplayedPosition);
+            if (layer.IsEmpty) return;
+
+            overlay = layer;
+            overlay.Margin = area;
+            // Above both players, below the problem panel and the window chrome.
+            Panel.SetZIndex(overlay, 3);
+            Children.Add(overlay);
+            overlay.SetAsset(currentAsset);
+        }
+
+        /// <summary>Playback position of the clip on screen: the incoming one once a crossfade starts.</summary>
+        private TimeSpan DisplayedPosition()
+        {
+            return SafePosition(fading ? idle : current);
+        }
+
+        private void SetDisplayedAsset(Asset asset)
+        {
+            if (overlay != null) overlay.SetAsset(asset);
+        }
+
         internal void ShowChrome(bool visible)
         {
             chrome.Visibility = visible ? Visibility.Visible : Visibility.Hidden;
@@ -267,6 +302,7 @@ namespace Aerial
             stopped = true;
             ticker.Stop();
             retryTimer.Stop();
+            if (overlay != null) overlay.Stop();
             StopPlayer(playerA);
             StopPlayer(playerB);
             Log.Write(scope, "stopped");
@@ -353,6 +389,9 @@ namespace Aerial
 
             nothingPlayableStreak = 0;
             currentUrl = controller.CurrentUrl;
+            currentAsset = controller.Current;
+            // Nothing of the new clip is on screen until it opens.
+            SetDisplayedAsset(null);
             currentDuration = Duration.Automatic;
             lastPosition = TimeSpan.Zero;
             lastProgressUtc = DateTime.UtcNow;
@@ -381,6 +420,7 @@ namespace Aerial
             }
 
             pendingUrl = controller.CurrentUrl;
+            pendingAsset = controller.Current;
             pendingReady = false;
             idle.Tag = pendingUrl;
             idle.Opacity = 0;
@@ -411,6 +451,7 @@ namespace Aerial
             };
             fade.Completed += (s, e) => CompleteCrossfade(incoming, outgoing);
             incoming.BeginAnimation(OpacityProperty, fade);
+            SetDisplayedAsset(pendingAsset);
         }
 
         private void CompleteCrossfade(MediaElement incoming, MediaElement outgoing)
@@ -426,11 +467,13 @@ namespace Aerial
             idle = outgoing;
 
             currentUrl = pendingUrl;
+            currentAsset = pendingAsset;
             currentDuration = incoming.NaturalDuration;
             lastPosition = TimeSpan.Zero;
             lastProgressUtc = DateTime.UtcNow;
 
             pendingUrl = null;
+            pendingAsset = null;
             pendingReady = false;
             fading = false;
 
@@ -441,9 +484,13 @@ namespace Aerial
         {
             if (pendingUrl == null && !fading) return;
 
+            // A crossfade already under way had handed the overlay the incoming clip.
+            if (fading) SetDisplayedAsset(currentAsset);
+
             idle.BeginAnimation(OpacityProperty, null);
             StopPlayer(idle);
             pendingUrl = null;
+            pendingAsset = null;
             pendingReady = false;
             fading = false;
         }
@@ -571,6 +618,7 @@ namespace Aerial
                           + ", " + (currentDuration.HasTimeSpan
                                     ? ((int)currentDuration.TimeSpan.TotalSeconds) + "s" : "unknown length"));
                 if (controller != null) controller.NotifyStarted(url);
+                SetDisplayedAsset(currentAsset);
                 NativeMethods.EnableMonitorSleep();
             }
             else if (url == pendingUrl)
@@ -609,6 +657,7 @@ namespace Aerial
                 if (controller != null) controller.NotifyFailed(url, PlaybackFailure.LoadFailed, detail);
                 StopPlayer(player);
                 pendingUrl = null;
+                pendingAsset = null;
                 pendingReady = false;
                 return;
             }
@@ -647,6 +696,8 @@ namespace Aerial
             // decoder is released while we wait.
             StopPlayer(current);
             currentUrl = null;
+            currentAsset = null;
+            SetDisplayedAsset(null);
             currentDuration = Duration.Automatic;
             lastProgressUtc = DateTime.UtcNow;
 

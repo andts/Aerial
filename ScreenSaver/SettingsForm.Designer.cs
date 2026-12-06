@@ -81,7 +81,7 @@
             // 
             this.okButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.okButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.okButton.Location = new System.Drawing.Point(12, 384);
+            this.okButton.Location = new System.Drawing.Point(12, 484);
             this.okButton.Name = "okButton";
             this.okButton.Size = new System.Drawing.Size(75, 23);
             this.okButton.TabIndex = 4;
@@ -94,7 +94,7 @@
             this.cancelButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.cancelButton.CausesValidation = false;
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.cancelButton.Location = new System.Drawing.Point(93, 384);
+            this.cancelButton.Location = new System.Drawing.Point(93, 484);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(75, 23);
             this.cancelButton.TabIndex = 5;
@@ -105,7 +105,7 @@
             // lblVersion
             // 
             this.lblVersion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblVersion.Location = new System.Drawing.Point(206, 387);
+            this.lblVersion.Location = new System.Drawing.Point(366, 487);
             this.lblVersion.Name = "lblVersion";
             this.lblVersion.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.lblVersion.Size = new System.Drawing.Size(213, 23);
@@ -127,7 +127,7 @@
             this.tabs.Location = new System.Drawing.Point(12, 11);
             this.tabs.Name = "tabs";
             this.tabs.SelectedIndex = 0;
-            this.tabs.Size = new System.Drawing.Size(410, 361);
+            this.tabs.Size = new System.Drawing.Size(570, 461);
             this.tabs.TabIndex = 14;
             // 
             // tabPreferences
@@ -137,7 +137,7 @@
             this.tabPreferences.Location = new System.Drawing.Point(4, 22);
             this.tabPreferences.Name = "tabPreferences";
             this.tabPreferences.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
-            this.tabPreferences.Size = new System.Drawing.Size(402, 335);
+            this.tabPreferences.Size = new System.Drawing.Size(562, 435);
             this.tabPreferences.TabIndex = 0;
             this.tabPreferences.Text = "Preferences";
             this.tabPreferences.UseVisualStyleBackColor = true;
@@ -151,7 +151,7 @@
             this.grpChosenVideos.Controls.Add(this.chkUseTimeOfDay);
             this.grpChosenVideos.Location = new System.Drawing.Point(7, 75);
             this.grpChosenVideos.Name = "grpChosenVideos";
-            this.grpChosenVideos.Size = new System.Drawing.Size(389, 254);
+            this.grpChosenVideos.Size = new System.Drawing.Size(549, 354);
             this.grpChosenVideos.TabIndex = 13;
             this.grpChosenVideos.TabStop = false;
             this.grpChosenVideos.Text = "Chosen Videos";
@@ -164,7 +164,7 @@
             this.tvChosen.Name = "tvChosen";
             this.tvChosen.ShowLines = false;
             this.tvChosen.ShowPlusMinus = false;
-            this.tvChosen.Size = new System.Drawing.Size(139, 229);
+            this.tvChosen.Size = new System.Drawing.Size(299, 329);
             this.tvChosen.TabIndex = 19;
             this.tvChosen.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.tvChosen_AfterSelect);
             // 
@@ -173,7 +173,7 @@
             this.cbLivePreview.AutoSize = true;
             this.cbLivePreview.Checked = true;
             this.cbLivePreview.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cbLivePreview.Location = new System.Drawing.Point(151, 208);
+            this.cbLivePreview.Location = new System.Drawing.Point(311, 208);
             this.cbLivePreview.Name = "cbLivePreview";
             this.cbLivePreview.Size = new System.Drawing.Size(87, 17);
             this.cbLivePreview.TabIndex = 18;
@@ -182,7 +182,7 @@
             // 
             // playerHost
             // 
-            this.playerHost.Location = new System.Drawing.Point(151, 19);
+            this.playerHost.Location = new System.Drawing.Point(311, 19);
             this.playerHost.Name = "playerHost";
             this.playerHost.Size = new System.Drawing.Size(232, 132);
             this.playerHost.TabIndex = 16;
@@ -193,7 +193,7 @@
             this.pictureBox1.ErrorImage = null;
             this.pictureBox1.Image = global::Aerial.Properties.Resources.surfacebook;
             this.pictureBox1.InitialImage = global::Aerial.Properties.Resources.surfacebook;
-            this.pictureBox1.Location = new System.Drawing.Point(151, 31);
+            this.pictureBox1.Location = new System.Drawing.Point(311, 31);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(232, 180);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -205,7 +205,7 @@
             this.chkUseTimeOfDay.AutoSize = true;
             this.chkUseTimeOfDay.Checked = true;
             this.chkUseTimeOfDay.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkUseTimeOfDay.Location = new System.Drawing.Point(151, 231);
+            this.chkUseTimeOfDay.Location = new System.Drawing.Point(311, 231);
             this.chkUseTimeOfDay.Name = "chkUseTimeOfDay";
             this.chkUseTimeOfDay.Size = new System.Drawing.Size(155, 17);
             this.chkUseTimeOfDay.TabIndex = 14;
@@ -217,7 +217,7 @@
             this.groupBox1.Controls.Add(this.cbMultiScreenMode);
             this.groupBox1.Location = new System.Drawing.Point(6, 6);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(390, 63);
+            this.groupBox1.Size = new System.Drawing.Size(550, 63);
             this.groupBox1.TabIndex = 12;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Multi-screen setups";
@@ -229,7 +229,7 @@
             this.cbMultiScreenMode.Location = new System.Drawing.Point(7, 25);
             this.cbMultiScreenMode.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbMultiScreenMode.Name = "cbMultiScreenMode";
-            this.cbMultiScreenMode.Size = new System.Drawing.Size(377, 21);
+            this.cbMultiScreenMode.Size = new System.Drawing.Size(537, 21);
             this.cbMultiScreenMode.TabIndex = 0;
             // 
             // tabCache
@@ -238,7 +238,7 @@
             this.tabCache.Location = new System.Drawing.Point(4, 22);
             this.tabCache.Name = "tabCache";
             this.tabCache.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
-            this.tabCache.Size = new System.Drawing.Size(402, 335);
+            this.tabCache.Size = new System.Drawing.Size(562, 435);
             this.tabCache.TabIndex = 1;
             this.tabCache.Text = "Cache";
             this.tabCache.UseVisualStyleBackColor = true;
@@ -256,7 +256,7 @@
             this.groupBox2.Controls.Add(this.txtCacheFolderPath);
             this.groupBox2.Location = new System.Drawing.Point(7, 6);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(389, 323);
+            this.groupBox2.Size = new System.Drawing.Size(549, 423);
             this.groupBox2.TabIndex = 16;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Cache";
@@ -264,7 +264,7 @@
             // numOfCurrDown_lbl
             // 
             this.numOfCurrDown_lbl.AutoSize = true;
-            this.numOfCurrDown_lbl.Location = new System.Drawing.Point(250, 46);
+            this.numOfCurrDown_lbl.Location = new System.Drawing.Point(410, 46);
             this.numOfCurrDown_lbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.numOfCurrDown_lbl.Name = "numOfCurrDown_lbl";
             this.numOfCurrDown_lbl.Size = new System.Drawing.Size(116, 13);
@@ -273,7 +273,7 @@
             // 
             // fullDownloadBtn
             // 
-            this.fullDownloadBtn.Location = new System.Drawing.Point(231, 18);
+            this.fullDownloadBtn.Location = new System.Drawing.Point(391, 18);
             this.fullDownloadBtn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.fullDownloadBtn.Name = "fullDownloadBtn";
             this.fullDownloadBtn.Size = new System.Drawing.Size(152, 24);
@@ -293,7 +293,7 @@
             // 
             // btnPurgeCache
             // 
-            this.btnPurgeCache.Location = new System.Drawing.Point(231, 105);
+            this.btnPurgeCache.Location = new System.Drawing.Point(391, 105);
             this.btnPurgeCache.Name = "btnPurgeCache";
             this.btnPurgeCache.Size = new System.Drawing.Size(152, 23);
             this.btnPurgeCache.TabIndex = 18;
@@ -312,7 +312,7 @@
             // 
             // btnOpenCache
             // 
-            this.btnOpenCache.Location = new System.Drawing.Point(231, 80);
+            this.btnOpenCache.Location = new System.Drawing.Point(391, 80);
             this.btnOpenCache.Name = "btnOpenCache";
             this.btnOpenCache.Size = new System.Drawing.Size(152, 23);
             this.btnOpenCache.TabIndex = 16;
@@ -333,7 +333,7 @@
             // changeCacheLocationButton
             // 
             this.changeCacheLocationButton.Enabled = false;
-            this.changeCacheLocationButton.Location = new System.Drawing.Point(231, 139);
+            this.changeCacheLocationButton.Location = new System.Drawing.Point(391, 139);
             this.changeCacheLocationButton.Name = "changeCacheLocationButton";
             this.changeCacheLocationButton.Size = new System.Drawing.Size(152, 23);
             this.changeCacheLocationButton.TabIndex = 15;
@@ -348,7 +348,7 @@
             this.txtCacheFolderPath.Location = new System.Drawing.Point(6, 141);
             this.txtCacheFolderPath.Name = "txtCacheFolderPath";
             this.txtCacheFolderPath.ReadOnly = true;
-            this.txtCacheFolderPath.Size = new System.Drawing.Size(218, 20);
+            this.txtCacheFolderPath.Size = new System.Drawing.Size(378, 20);
             this.txtCacheFolderPath.TabIndex = 14;
             // 
             // tabSource
@@ -365,7 +365,7 @@
             this.tabSource.Location = new System.Drawing.Point(4, 22);
             this.tabSource.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tabSource.Name = "tabSource";
-            this.tabSource.Size = new System.Drawing.Size(402, 335);
+            this.tabSource.Size = new System.Drawing.Size(562, 435);
             this.tabSource.TabIndex = 3;
             this.tabSource.Text = "Video Source";
             this.tabSource.UseVisualStyleBackColor = true;
@@ -386,14 +386,14 @@
             this.cbVideoQuality.Location = new System.Drawing.Point(11, 115);
             this.cbVideoQuality.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbVideoQuality.Name = "cbVideoQuality";
-            this.cbVideoQuality.Size = new System.Drawing.Size(377, 21);
+            this.cbVideoQuality.Size = new System.Drawing.Size(537, 21);
             this.cbVideoQuality.TabIndex = 27;
             // 
             // lblHevcWarning
             // 
             this.lblHevcWarning.Location = new System.Drawing.Point(9, 141);
             this.lblHevcWarning.Name = "lblHevcWarning";
-            this.lblHevcWarning.Size = new System.Drawing.Size(379, 32);
+            this.lblHevcWarning.Size = new System.Drawing.Size(539, 32);
             this.lblHevcWarning.TabIndex = 28;
             this.lblHevcWarning.Text = "HEVC needs the HEVC Video Extensions codec from the Microsoft Store. If video is b" +
     "lack or does not start, switch back to 1080p (H.264).";
@@ -412,7 +412,7 @@
             //
             this.lblSoftwareRendering.Location = new System.Drawing.Point(9, 205);
             this.lblSoftwareRendering.Name = "lblSoftwareRendering";
-            this.lblSoftwareRendering.Size = new System.Drawing.Size(379, 45);
+            this.lblSoftwareRendering.Size = new System.Drawing.Size(539, 45);
             this.lblSoftwareRendering.TabIndex = 30;
             this.lblSoftwareRendering.Text = "Draws video on the CPU instead of the GPU. Try this if video freezes for a few seconds " +
     "at the start of each clip on some monitors. Uses noticeably more CPU and turns off " +
@@ -455,14 +455,14 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.changeVideoSourceText.Location = new System.Drawing.Point(11, 37);
             this.changeVideoSourceText.Name = "changeVideoSourceText";
-            this.changeVideoSourceText.Size = new System.Drawing.Size(378, 20);
+            this.changeVideoSourceText.Size = new System.Drawing.Size(538, 20);
             this.changeVideoSourceText.TabIndex = 23;
             // 
             // tabAbout
             // 
             this.tabAbout.Location = new System.Drawing.Point(4, 22);
             this.tabAbout.Name = "tabAbout";
-            this.tabAbout.Size = new System.Drawing.Size(402, 335);
+            this.tabAbout.Size = new System.Drawing.Size(562, 435);
             this.tabAbout.TabIndex = 2;
             this.tabAbout.Text = "About";
             this.tabAbout.UseVisualStyleBackColor = true;
@@ -477,7 +477,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(434, 419);
+            this.ClientSize = new System.Drawing.Size(594, 519);
             this.Controls.Add(this.tabs);
             this.Controls.Add(this.lblVersion);
             this.Controls.Add(this.cancelButton);

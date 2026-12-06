@@ -375,6 +375,8 @@ class PlaybackTests
                    "missing value should fall back to H264_1080p");
         });
 
+        failures += OverlayTests.Run();
+
         Console.WriteLine();
         Console.WriteLine(failures == 0 ? "ALL OK" : failures + " FAILURE(S)");
         return failures == 0 ? 0 : 1;

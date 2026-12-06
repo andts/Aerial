@@ -14,7 +14,7 @@ Status: **partially implemented.** Steps 1, 4 and 5 are done; steps 2 and 3 are 
 
 Beyond this plan, the WPF migration also delivered two items listed below as out of scope:
 crossfades between clips, and correct placement on mixed-DPI monitors. On-screen text overlays
-are still not implemented. The WPF work also moved the project to .NET Framework 4.8 and a
+were implemented later; see `OVERLAY-PLAN.md`. The WPF work also moved the project to .NET Framework 4.8 and a
 64-bit build, and added a software-rendering setting. The file references in the rest of this
 document (`ScreenSaverForm.cs`, `libs/`, WMP interop, line numbers) describe the codebase
 **before** that work and are kept as the historical plan.

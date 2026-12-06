@@ -33,6 +33,8 @@ namespace Aerial
         private readonly bool isPrimary;
         private readonly bool windowMode;
         private readonly bool shouldCache;
+        private readonly int screenNumber;
+        private readonly Drawing.Rectangle overlayAreaPx;
 
         private readonly VideoSurface surface;
         private readonly DispatcherTimer chromeTimer;
@@ -47,9 +49,16 @@ namespace Aerial
         /// <param name="showVideo">False for the black filler windows in "main screen only" mode.</param>
         /// <param name="isPrimary">True on the one window allowed to show error dialogs.</param>
         /// <param name="windowMode">True for the resizable /w window rather than a screensaver.</param>
+        /// <param name="screenNumber">1-based index into Screen.AllScreens, for per-screen overlay lines.</param>
+        /// <param name="overlayAreaPx">
+        /// Where the overlay goes, in physical pixels relative to the window; empty for all of it.
+        /// </param>
         internal ScreenSaverWindow(Drawing.Rectangle boundsPx, bool shouldCache, bool showVideo,
-                                   bool isPrimary, bool windowMode)
+                                   bool isPrimary, bool windowMode, int screenNumber,
+                                   Drawing.Rectangle overlayAreaPx)
         {
+            this.screenNumber = screenNumber;
+            this.overlayAreaPx = overlayAreaPx;
             this.boundsPx = boundsPx;
             this.shouldCache = shouldCache;
             this.showVideo = showVideo;
@@ -164,7 +173,28 @@ namespace Aerial
                 settings.CacheVideos,
                 shouldCache);
 
+            surface.ShowOverlay(settings.Overlay, screenNumber, OverlayMargin());
             surface.Start(controller);
+        }
+
+        /// <summary>
+        /// Converts <see cref="overlayAreaPx"/> into a margin in DIPs. Mixed-DPI monitors under
+        /// one spanning window get this window's DPI, which is close enough for placing text.
+        /// </summary>
+        private Thickness OverlayMargin()
+        {
+            if (overlayAreaPx.IsEmpty || boundsPx.Width <= 0 || boundsPx.Height <= 0) return new Thickness(0);
+
+            var source = PresentationSource.FromVisual(this);
+            var toDip = source != null && source.CompositionTarget != null
+                ? source.CompositionTarget.TransformFromDevice
+                : Matrix.Identity;
+
+            var topLeft = toDip.Transform(new Point(overlayAreaPx.Left, overlayAreaPx.Top));
+            var farCorner = toDip.Transform(new Point(boundsPx.Width - overlayAreaPx.Right,
+                                                      boundsPx.Height - overlayAreaPx.Bottom));
+            return new Thickness(Math.Max(0, topLeft.X), Math.Max(0, topLeft.Y),
+                                 Math.Max(0, farCorner.X), Math.Max(0, farCorner.Y));
         }
 
         internal void SkipToNext()

@@ -26,6 +26,9 @@ small, native `.scr` and brings it back to life:
   Crossfades between clips became possible, and a dead video now gets skipped instead of hanging
   the screen saver.
 - **Video quality setting**: 1080p H.264, 1080p HEVC or 4K HEVC.
+- **Clock and location overlays**, like the Mac version: a clock in the bottom-left and captions
+  describing what is on screen, which move to a new spot with each video. Text, images and more
+  lines can be added anywhere on the screen.
 
 Aerial for Windows was originally created by [Dmitry Sadakov](https://github.com/cDima). It is based
 on the [Mac Aerial screen saver](https://github.com/JohnCoates/Aerial) by
@@ -98,6 +101,17 @@ moving the mouse exits the screen saver.
   - one video spanning all screens
 
   Mixed-DPI monitor setups are supported.
+- **Overlays**: text drawn over the video. It is on by default with the Mac version's layout: a
+  clock with seconds in the bottom-left, and location captions at a random spot that changes with
+  each video. Each of nine positions (plus the random one) holds up to four lines:
+  - **Text** of your own
+  - **Clock**, in any .NET date/time format such as `HH:mm` or `dddd d MMMM`
+  - **Video name**, or **Location captions** that change as the video plays
+  - **Image** from a file
+
+  Lines can have their own font, size and colour, and can be limited to one screen. When one
+  video spans several monitors, the overlay stays on the main one. Untick *Show text and clock
+  over the video* to turn overlays off.
 - **Cache**: saves videos to disk as they play, or downloads the whole catalog. The cache folder
   can be moved.
 - **Video Source**:
@@ -170,12 +184,15 @@ there are no signed releases, building from source lets you verify exactly what 
   code with no XAML. The project uses an old-style (non-SDK) `.csproj`.
 - **Where the logic lives**: playlist and failure handling are in
   `ScreenSaver/PlaybackController.cs`, which uses no UI types. `ScreenSaver/VideoSurface.cs` and
-  `ScreenSaver/ScreenSaverWindow.cs` are thin views on top of it.
+  `ScreenSaver/ScreenSaverWindow.cs` are thin views on top of it. Overlays follow the same split:
+  the settings model and caption/clock logic are in `ScreenSaver/Overlay.cs`, drawn by
+  `ScreenSaver/OverlayLayer.cs`, with the settings tab in `ScreenSaver/OverlaySettingsPanel.cs`.
 - **Tests**: `tools/verify/run-tests.sh` compiles and runs the UI-free tests under Mono, so that
   logic can be checked without Windows.
 - **Catalog**: `tools/convert_videos.py` regenerates `ScreenSaver/Videos.json` from OrangeJedi's
   catalog. See `tools/README.md`.
-- **Background**: `PORTING-PLAN.md` is the original plan behind this fork's changes.
+- **Background**: `PORTING-PLAN.md` is the original plan behind this fork's changes;
+  `OVERLAY-PLAN.md` covers the overlays.
 
 ## License
 

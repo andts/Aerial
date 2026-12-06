@@ -13,6 +13,7 @@ namespace ScreenSaver
     public partial class SettingsForm : Form
     {
         private Aerial.VideoSurface previewSurface;
+        private OverlaySettingsPanel overlayPanel;
 
         public SettingsForm()
         {
@@ -63,6 +64,27 @@ namespace ScreenSaver
             InitPlayer();
 
             PopulateChosenVideoGroup();
+        }
+
+        /// <summary>Width of <see cref="tabs"/> in the designer file, at 96 DPI.</summary>
+        private const float DesignTabsWidth = 570f;
+
+        /// <summary>
+        /// Adds the Overlays tab, which is built in code. Called from Load, after WinForms has
+        /// scaled the designer's controls for the monitor's DPI (see app.config). That pass does
+        /// not reach a control added in code - neither before it nor after - so the panel is
+        /// scaled here by however much the dialog was actually scaled. Later DPI changes, such
+        /// as dragging the dialog to another monitor, do reach it.
+        /// </summary>
+        private void InitOverlayTab()
+        {
+            overlayPanel = new OverlaySettingsPanel(new RegSettings().Overlay);
+            var factor = tabs.Width / DesignTabsWidth;
+            if (Math.Abs(factor - 1f) > 0.01f) overlayPanel.Scale(new System.Drawing.SizeF(factor, factor));
+            overlayPanel.Dock = DockStyle.Fill;
+            var tab = new TabPage("Overlays") { UseVisualStyleBackColor = true };
+            tab.Controls.Add(overlayPanel);
+            tabs.TabPages.Insert(1, tab);
         }
 
         private void InitPlayer()
@@ -162,6 +184,7 @@ namespace ScreenSaver
             settings.UseTimeOfDay = chkUseTimeOfDay.Checked;
             settings.CacheVideos = chkCacheVideos.Checked;
             settings.SoftwareRendering = chkSoftwareRendering.Checked;
+            if (overlayPanel != null) settings.Overlay = overlayPanel.Settings;
 
             string oldCacheDirectory = settings.CacheLocation;
             settings.CacheLocation = txtCacheFolderPath.Text;
@@ -204,6 +227,7 @@ namespace ScreenSaver
 
         private void SettingsForm_Load(object sender, EventArgs e)
         {
+            InitOverlayTab();
             this.lblVersion.Text = "Current Version " + AssemblyVersion.ExecutingAssemblyVersion + " (" + AssemblyVersion.CompileDate.ToShortDateString() + ")";
         }
 

@@ -206,6 +206,11 @@ namespace Aerial
         public string name;
         public string category; // landscape / cityscape / space / underwater
         public AssetSources src;
+        /// <summary>
+        /// Captions for the location overlay: seconds into the video (as a string, e.g. "45")
+        /// mapped to what is on screen from then on. See OverlayText.CaptionAt.
+        /// </summary>
+        public Dictionary<string, string> pointsOfInterest;
 
         [NonSerialized]
         internal int numeric = 0;
