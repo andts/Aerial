@@ -48,9 +48,12 @@ namespace Aerial
         internal static void RunWindowed()
         {
             var application = EnsureApp();
-            var window = new ScreenSaverWindow(ComputeWindowModeBounds(),
+            var bounds = ComputeWindowModeBounds();
+            var window = new ScreenSaverWindow(bounds,
                                                shouldCache: true, showVideo: true,
-                                               isPrimary: true, windowMode: true);
+                                               isPrimary: true, windowMode: true,
+                                               screenNumber: PrimaryScreenNumber(),
+                                               overlayAreaPx: SpannedOverlayArea(bounds));
             window.Show();
             application.Run();
         }
@@ -142,25 +145,54 @@ namespace Aerial
 
             if (mode == RegSettings.MultiMonitorModeEnum.SpanAll)
             {
-                Show(Forms.Screen.AllScreens.GetBounds(), shouldCache: true, showVideo: true, isPrimary: true);
+                var span = Forms.Screen.AllScreens.GetBounds();
+                Show(span, shouldCache: true, showVideo: true, isPrimary: true,
+                     screenNumber: PrimaryScreenNumber(), overlayAreaPx: SpannedOverlayArea(span));
                 return;
             }
 
-            foreach (var screen in Forms.Screen.AllScreens)
+            var screens = Forms.Screen.AllScreens;
+            for (var i = 0; i < screens.Length; i++)
             {
+                var screen = screens[i];
                 // MainOnly still covers the other monitors, just with black.
                 var showVideo = mode != RegSettings.MultiMonitorModeEnum.MainOnly || screen.Primary;
                 Show(screen.Bounds, shouldCache: screen.Primary, showVideo: showVideo,
-                     isPrimary: screen.Primary);
+                     isPrimary: screen.Primary, screenNumber: i + 1, overlayAreaPx: Drawing.Rectangle.Empty);
             }
         }
 
-        private static void Show(Drawing.Rectangle bounds, bool shouldCache, bool showVideo, bool isPrimary)
+        private static void Show(Drawing.Rectangle bounds, bool shouldCache, bool showVideo, bool isPrimary,
+                                 int screenNumber, Drawing.Rectangle overlayAreaPx)
         {
-            Log.Write("window at " + bounds + (isPrimary ? " (primary)" : "")
+            Log.Write("window at " + bounds + " (screen " + screenNumber + ")" + (isPrimary ? " (primary)" : "")
                       + (showVideo ? "" : " (black filler)"));
-            var window = new ScreenSaverWindow(bounds, shouldCache, showVideo, isPrimary, windowMode: false);
+            var window = new ScreenSaverWindow(bounds, shouldCache, showVideo, isPrimary, windowMode: false,
+                                               screenNumber: screenNumber, overlayAreaPx: overlayAreaPx);
             window.Show();
+        }
+
+        /// <summary>1-based position of the primary monitor in Screen.AllScreens.</summary>
+        private static int PrimaryScreenNumber()
+        {
+            var screens = Forms.Screen.AllScreens;
+            for (var i = 0; i < screens.Length; i++)
+                if (screens[i].Primary) return i + 1;
+            return 1;
+        }
+
+        /// <summary>
+        /// For a window spanning several monitors: the primary monitor's part of it, so the clock
+        /// and captions sit on one screen instead of straddling a bezel. Empty when the window is
+        /// no bigger than one monitor.
+        /// </summary>
+        private static Drawing.Rectangle SpannedOverlayArea(Drawing.Rectangle windowBounds)
+        {
+            if (Forms.Screen.AllScreens.Length < 2) return Drawing.Rectangle.Empty;
+            var primary = Forms.Screen.PrimaryScreen.Bounds;
+            if (!windowBounds.Contains(primary) || windowBounds == primary) return Drawing.Rectangle.Empty;
+            return new Drawing.Rectangle(primary.X - windowBounds.X, primary.Y - windowBounds.Y,
+                                         primary.Width, primary.Height);
         }
 
         /// <summary>

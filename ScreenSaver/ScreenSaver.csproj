@@ -129,6 +129,11 @@
     <Compile Include="Log.cs" />
     <Compile Include="PlaybackController.cs" />
     <Compile Include="VideoSurface.cs" />
+    <Compile Include="Overlay.cs" />
+    <Compile Include="OverlayLayer.cs" />
+    <Compile Include="OverlaySettingsPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="ScreenSaverWindow.cs" />
     <Compile Include="AerialApp.cs" />
     <Compile Include="Program.cs" />

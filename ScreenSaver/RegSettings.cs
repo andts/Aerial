@@ -25,6 +25,11 @@ namespace Aerial
         // Apple's old feed hosts (appleVideosURI, applefourKVideoURI) are dead / near-empty and are
         // no longer used as a default - see AerialGlobalVars for details.
         public string JsonURL = "";
+        /// <summary>
+        /// Text/clock overlays. Stored as one JSON string; a missing value means Mac Aerial's
+        /// defaults (overlays on). See OverlaySettings.
+        /// </summary>
+        public OverlaySettings Overlay = OverlaySettings.Defaults();
 
         /// <summary>
         /// Bumped whenever a stored setting's meaning or format changes in a way that needs a
@@ -60,6 +65,7 @@ namespace Aerial
                 ChosenMovies = (key.GetValue(nameof(ChosenMovies)) as string ?? "");
                 JsonURL = key.GetValue(nameof(JsonURL)) as string;
                 int.TryParse(key.GetValue(nameof(SettingsVersion)) as string ?? "0", out SettingsVersion);
+                Overlay = OverlaySettings.Parse(key.GetValue(nameof(Overlay)) as string);
             }
         }
 
@@ -81,6 +87,7 @@ namespace Aerial
             key.SetValue(nameof(CacheLocation), CacheLocation);
             key.SetValue(nameof(ChosenMovies), ChosenMovies);
             key.SetValue(nameof(JsonURL), JsonURL);
+            key.SetValue(nameof(Overlay), (Overlay ?? OverlaySettings.Defaults()).ToJson());
             // Every other value here is bool/enum/string, which SetValue(string, object)
             // auto-detects as REG_SZ (via ToString()) - matching the "as string" read pattern
             // used everywhere in this class. SettingsVersion is an int, which SetValue instead

@@ -27,7 +27,9 @@ mcs -sdk:4.8 -out:"$OUT/PlaybackTests.exe" \
     "$SRC/RegSettings.cs" \
     "$SRC/NativeMethods.cs" \
     "$SRC/PlaybackController.cs" \
-    "$ROOT/tools/verify/PlaybackTests.cs"
+    "$SRC/Overlay.cs" \
+    "$ROOT/tools/verify/PlaybackTests.cs" \
+    "$ROOT/tools/verify/OverlayTests.cs"
 
 echo "Running..."
 exec mono "$OUT/PlaybackTests.exe"
